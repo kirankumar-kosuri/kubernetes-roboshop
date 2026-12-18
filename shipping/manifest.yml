@@ -11,36 +11,35 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: shipping
+  namespace: roboshop
+  # these are replica set labels
   labels:
     project: roboshop
     component: shipping
     tier: backend
-
 spec:
   replicas: 1
-  selector: 
-    matchLabels: 
+  selector:
+    # these labels are used to select pods
+    matchLabels:
       project: roboshop
       component: shipping
       tier: backend
-
+  # pod definition
   template:
     metadata:
-      labels: 
+      labels:
         project: roboshop
         component: shipping
         tier: backend
-
     spec:
       containers:
       - name: shipping
         image: kirankumarkosuri/shipping:v1
         imagePullPolicy: Always
-
         envFrom:
         - configMapRef:
             name: shipping
-
         ports:
         - name: liveness-port
           containerPort: 8080
@@ -68,6 +67,6 @@ spec:
     component: shipping
     tier: backend
   ports:
-  - protocol: TCP
-    port: 8080
-    targetPort: 8080
+    - protocol: TCP
+      port: 8080 # service port
+      targetPort: 8080 # container port
