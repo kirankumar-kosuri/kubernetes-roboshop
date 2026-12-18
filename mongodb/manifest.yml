@@ -23,7 +23,8 @@ spec:
     spec:
       containers:
       - name: mongodb
-        image: kirankumarkosuri/mongodb:v1   
+        image: kirankumarkosuri/mongodb:v1 
+        imagePullPolicy: Always  
 
         readinessProbe:
           tcpSocket:
